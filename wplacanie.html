@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <link rel="icon" type="image/svg+xml" href="./image.svg" />
+  <title>MRCIOS REKOMENDACJE - WPŁATY/WYPŁATY</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+      background-image: url('telbg.png');
+      background-size: cover;
+      background-position: center center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color: #f0f3f5;
+      line-height: 1.4;
+    }
+
+    .app {
+      max-width: 600px;
+      margin: 0 auto;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(2px);
+      min-height: 100vh;
+      box-shadow: 0 0 30px rgba(0,0,0,0.5);
+      position: relative;
+    }
+    .app > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* FUTURYSTYCZNY NAVBAR */
+    .cyber-nav {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 0.7rem 1.2rem;
+      transition: all 0.3s ease;
+      background: rgba(2, 7, 8, 0.85);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(255, 180, 70, 0.4);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    
+    .cyber-nav.scrolled {
+      padding: 0.5rem 1.2rem;
+      background: rgba(2, 7, 8, 0.96);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(255, 180, 70, 0.6);
+    }
+    
+    .nav-glass-container {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+    
+    .neon-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+    
+    .brand-icon {
+      width: auto;
+      height: auto;
+      background: transparent;
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .brand-icon img {
+      width: 32px;
+      height: 32px;
+      filter: brightness(0) invert(1);
+      display: block;
+    }
+    
+    .brand-text {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: none;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .brand-text span {
+      font-weight: 900;
+      color: #ffffff;
+      background: none;
+    }
+    
+    .cyber-menu {
+      display: flex;
+      gap: 0.3rem;
+      list-style: none;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      padding: 0.4rem;
+      border-radius: 60px;
+      border: 1px solid rgba(255, 180, 70, 0.3);
+    }
+    
+    .cyber-menu li a {
+      position: relative;
+      display: block;
+      padding: 0.5rem 1.2rem;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.8);
+      letter-spacing: 0.5px;
+      border-radius: 40px;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      overflow: hidden;
+      z-index: 1;
+      white-space: nowrap;
+    }
+    
+    .cyber-menu li a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #FFB347, #FF8C00);
+      transition: width 0.3s ease;
+      z-index: -1;
+      border-radius: 40px;
+    }
+    
+    .cyber-menu li a:hover::before {
+      width: 100%;
+    }
+    
+    .cyber-menu li a:hover {
+      color: #000000;
+      font-weight: 700;
+      box-shadow: 0 0 12px rgba(255, 180, 70, 0.5);
+      transform: translateY(-1px);
+    }
+    
+    .cyber-menu li a.active {
+      background: linear-gradient(90deg, #FFB347, #FF8C00);
+      color: #000000;
+      font-weight: 800;
+      box-shadow: 0 0 16px rgba(255, 180, 70, 0.6);
+    }
+    
+    .cyber-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      background: rgba(255, 180, 70, 0.12);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 180, 70, 0.4);
+      transition: all 0.3s;
+    }
+    
+    .cyber-hamburger:hover {
+      background: rgba(255, 180, 70, 0.25);
+      border-color: #FFB347;
+    }
+    
+    .cyber-hamburger span {
+      width: 24px;
+      height: 2px;
+      background: linear-gradient(90deg, #FFB347, #FFA500);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-glow {
+      position: absolute;
+      bottom: -2px;
+      left: 10%;
+      width: 80%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #FFB347, #FFA500, transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    
+    .cyber-nav:hover .nav-glow {
+      opacity: 0.6;
+    }
+    
+    @media (max-width: 600px) {
+      .cyber-nav {
+        padding: 0.6rem 1rem;
+      }
+      .cyber-hamburger {
+        display: flex;
+      }
+      .cyber-menu {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        background: rgba(2, 7, 8, 0.98);
+        backdrop-filter: blur(20px);
+        border-radius: 0;
+        padding: 1.2rem;
+        gap: 0.7rem;
+        transform: translateY(-120%);
+        opacity: 0;
+        transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        border-top: 1px solid rgba(255, 180, 70, 0.4);
+        border-bottom: 1px solid rgba(255, 180, 70, 0.2);
+        z-index: 999;
+        box-shadow: 0 20px 30px rgba(0,0,0,0.5);
+      }
+      .cyber-menu.active {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .cyber-menu li a {
+        text-align: center;
+        padding: 0.9rem;
+        font-size: 1rem;
+        border-radius: 50px;
+        white-space: normal;
+      }
+      .cyber-hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+      .cyber-hamburger.active span:nth-child(2) {
+        opacity: 0;
+        transform: translateX(-8px);
+      }
+      .cyber-hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+      }
+      .brand-text {
+        font-size: 1.3rem;
+      }
+      .brand-icon img {
+        width: 28px;
+        height: 28px;
+      }
+    }
+    
+    @media (max-width: 420px) {
+      .cyber-nav {
+        padding: 0.5rem 0.8rem;
+      }
+      .brand-text {
+        font-size: 1.1rem;
+      }
+      .brand-icon img {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    /* ZAWARTOŚĆ STRONY */
+    .hero-image {
+      margin: 0.8rem 1rem 0.6rem 1rem;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 12px 22px -8px rgba(0,0,0,0.5);
+      background: rgba(0,0,0,0.2);
+      display: flex;
+      justify-content: center;
+    }
+    .hero-image img {
+      width: 73.6%;
+      max-width: 400px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      border-radius: 28px;
+      margin: 0 auto;
+      opacity: 0.88;
+    }
+    @media (max-width: 500px) {
+      .hero-image img {
+        width: 70%;
+      }
+    }
+
+    .instructions-container {
+      padding: 0.5rem 1rem 2rem 1rem;
+    }
+
+    .hero-section {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      padding: 1.5rem;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+      border-radius: 32px;
+      border: 1px solid rgba(255, 200, 100, 0.4);
+    }
+    .hero-section h1 {
+      font-size: 1.8rem;
+      background: linear-gradient(135deg, #FFE6B0, #FFB347);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+    .intro-text {
+      color: #e6e9c6;
+      font-size: 0.9rem;
+    }
+
+    .content-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    @media (min-width: 500px) {
+      .content-grid {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .section-card {
+        flex: 1;
+        min-width: 260px;
+      }
+    }
+
+    .section-card {
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      padding: 1.2rem;
+      border: 1px solid rgba(255, 200, 100, 0.5);
+      transition: transform 0.2s ease;
+    }
+    .section-card:hover {
+      transform: translateY(-3px);
+      border-color: #ffcd7e;
+    }
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      text-align: center;
+      background: linear-gradient(135deg, #FFE6B0, #FFB347);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .method-box {
+      background: rgba(0,0,0,0.3);
+      border-radius: 20px;
+      padding: 0.8rem;
+      margin-bottom: 0.8rem;
+      border-left: 3px solid #FFB347;
+    }
+    .method-box h3 {
+      color: #FFD580;
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+    .method-box p {
+      font-size: 0.85rem;
+      color: #e6e9c6;
+    }
+    .fee-label {
+      display: inline-block;
+      background: rgba(255, 180, 70, 0.2);
+      color: #FFD580;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      margin-top: 0.4rem;
+    }
+    .warning {
+      background: rgba(184, 134, 11, 0.2);
+      border-left: 3px solid #b8860b;
+      padding: 0.7rem;
+      border-radius: 16px;
+      margin-top: 0.8rem;
+      font-size: 0.8rem;
+      color: #ffe0a3;
+    }
+    .info-box {
+      background: rgba(0,0,0,0.4);
+      border-radius: 20px;
+      padding: 1rem;
+      margin-top: 1rem;
+      border: 1px solid rgba(255, 200, 100, 0.3);
+    }
+    .info-box h4 {
+      color: #FFD580;
+      margin-bottom: 0.5rem;
+    }
+    .info-box p {
+      font-size: 0.85rem;
+      margin-bottom: 0.3rem;
+    }
+    .tip {
+      color: #ffd700;
+      font-style: italic;
+    }
+    .important-card {
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      padding: 1.2rem;
+      border: 1px solid #b8860b;
+      margin-top: 0.5rem;
+    }
+    .important-card h2 {
+      font-size: 1.2rem;
+      color: #ffd700;
+      text-align: center;
+      margin-bottom: 0.8rem;
+    }
+    .important-card ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    .important-card li {
+      font-size: 0.8rem;
+      margin-bottom: 0.6rem;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+    .important-card li:before {
+      content: "⚠️";
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    .divider-fade {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 180, 70, 0.7), rgba(255, 220, 140, 0.9), rgba(255, 180, 70, 0.7), transparent);
+      margin: 1.2rem 0;
+      opacity: 0.8;
+    }
+
+    .footer-simple {
+      background: rgba(2, 7, 8, 0.9);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(255, 180, 70, 0.4);
+      padding: 1.5rem 1rem;
+      text-align: center;
+    }
+    .copyright-simple {
+      font-size: 0.7rem;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <nav class="cyber-nav" id="cyberNav">
+    <div class="nav-glass-container">
+      <div class="neon-brand">
+        <div class="brand-icon">
+          <img src="korona.png" alt="MRCIOS" id="navBrandIcon" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22white%22%3E%3Cpath d=%22M12 2L15 8.5L22 9.5L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.5L9 8.5L12 2Z%22/%3E%3C/svg%3E'">
+        </div>
+        <div class="brand-text"><span>MRCIOS</span></div>
+      </div>
+      <div class="cyber-hamburger" id="cyberHamburger">
+        <span></span><span></span><span></span>
+      </div>
+      <ul class="cyber-menu" id="cyberMenu">
+        <li><a href="index.html">STRONA GŁÓWNA</a></li>
+        <li><a href="wplacanie.html" class="active">WPŁATY/WYPŁATY</a></li>
+        <li><a href="blokady.html">BLOKADY</a></li>
+      </ul>
+    </div>
+    <div class="nav-glow"></div>
+  </nav>
+
+  <div class="hero-image">
+    <img src="cioswplaty.png" alt="cios.png" id="mainCiosImg">
+  </div>
+
+  <div class="instructions-container">
+    <div class="hero-section">
+      <h1>Jak wpłacać i wypłacać środki?</h1>
+      <p class="intro-text">Kompleksowy przewodnik po metodach płatności kryptowalutowych</p>
+    </div>
+
+    <div class="content-grid">
+      <!-- WPŁATY -->
+      <div class="section-card">
+        <div class="section-title">💰 JAK WPŁACAĆ</div>
+        
+        <div class="method-box">
+          <h3>ByBit - giełda</h3>
+          <p>Zaufana giełda kryptowalutowa. Można kupować krypto w złotówkach BLIKiem.</p>
+          <span class="fee-label">✅ Szybkie wpłaty</span>
+        </div>
+        
+        <div class="method-box">
+          <h3>Binance - giełda</h3>
+          <p>Popularna giełda, doładowanie w euro/dolarach kartą Revoluta.</p>
+          <span class="fee-label">✅ Największy wybór</span>
+        </div>
+        
+        <div class="method-box">
+          <h3>Trust Wallet - aplikacja</h3>
+          <p>Prywatny portfel bez weryfikacji, kupno krypto przez Google Pay / Apple Pay.</p>
+          <span class="fee-label">✅ Brak KYC</span>
+        </div>
+        
+        <div class="method-box">
+          <h3>Revolut</h3>
+          <p>Ograniczona ilość kryptowalut, ale bardzo proste w użyciu.</p>
+          <span class="fee-label">✅ Dla początkujących</span>
+        </div>
+        
+        <div class="method-box">
+          <h3>Crypto.com</h3>
+          <p>Giełda z aplikacją mobilną i własną kartą płatniczą.</p>
+          <span class="fee-label">✅ Karta debetowa</span>
+        </div>
+        
+        <div class="warning">
+          <strong>⚠️ Uwaga:</strong> Zawsze sprawdzaj adres odbiorcy i chain (np. TRC20 dla USDT) przed wysłaniem krypto!
+        </div>
+      </div>
+
+      <!-- WYPŁATY -->
+      <div class="section-card">
+        <div class="section-title">💵 JAK WYPŁACAĆ</div>
+        
+        <div class="method-box">
+          <h3>ZEN - najmniejsze fee na kartę</h3>
+          <p>Wypłata przez Binance/ByBit → wymiana na PLN → wypłata na ZEN w kilka sekund.</p>
+          <span class="fee-label">✅ Bardzo niskie fee</span>
+        </div>
+        
+        <div class="method-box">
+          <h3>Revolut</h3>
+          <p>Proste rozwiązanie dla mniejszych kwot, wymiana krypto na fiat w aplikacji.</p>
+          <span class="fee-label">✅ Dla mało obeznanych</span>
+        </div>
+        
+        <div class="method-box">
+          <h3>Crypto.com</h3>
+          <p>Zamów kartę, wpłać krypto, doładuj kartę i wypłacaj w bankomatach.</p>
+          <span class="fee-label">✅ Wygodne</span>
+        </div>
+        
+        <div class="method-box">
+          <h3>Bitomaty - najmniejsze fee do gotówki</h3>
+          <p>Do 1000 EUR dziennie bez weryfikacji. Fee przy 500 USDT to ~4-5 PLN.</p>
+          <span class="fee-label">✅ Najtańsza gotówka</span>
+        </div>
+        
+        <div class="method-box">
+          <h3>Cashify</h3>
+          <p>Wizyta w placówce, do 1000 EUR bez weryfikacji.</p>
+          <span class="fee-label">⚠️ Wyższe opłaty</span>
+        </div>
+        
+        <div class="info-box">
+          <h4>🔥 Bezpieczne wypłaty z kasyna:</h4>
+          <p><strong>Kasyno → Crypto.com → Bankomat</strong> (najprostszy sposób)</p>
+          <p><strong>Kasyno → Binance/ByBit → Zen → Bankomat</strong> (niskie opłaty)</p>
+          <p class="tip">💡 Zawsze używaj Trust Wallet jako pośrednika dla większego bezpieczeństwa!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- WAŻNE INFORMACJE -->
+    <div class="important-card">
+      <h2>‼️ WAŻNE INFORMACJE</h2>
+      <ul>
+        <li>Zawsze sprawdzaj adres i chain (np. TRC20 dla USDT, ERC20 dla ETH)</li>
+        <li>Miej odpowiednią walutę na opłaty transakcyjne (TRX dla TRC20, ETH dla ERC20)</li>
+        <li>Dla dużych kwot rozważ wypłatę za granicą (brak/mniejsze opodatkowanie)</li>
+        <li>Używaj prywatnych portfeli (Trust Wallet) jako bufora bezpieczeństwa</li>
+        <li>Zapisuj recovery seed w bezpiecznym miejscu - NIKOMU go nie podawaj!</li>
+        <li>Najpierw wyślij małą kwotę testową, potem większą</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider-fade"></div>
+
+  <footer class="footer-simple">
+    <div class="copyright-simple">
+      © 2026 Wszystkie prawa zastrzeżone. | Hazard może uzależniać. Graj odpowiedzialnie. 18+
+    </div>
+  </footer>
+</div>
+
+<script>
+  (function() {
+    const cyberNav = document.getElementById('cyberNav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 30) cyberNav.classList.add('scrolled');
+      else cyberNav.classList.remove('scrolled');
+    });
+
+    const hamburger = document.getElementById('cyberHamburger');
+    const menu = document.getElementById('cyberMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      menu.classList.toggle('active');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!menu.contains(e.target) && !hamburger.contains(e.target) && menu.classList.contains('active')) {
+        hamburger.classList.remove('active');
+        menu.classList.remove('active');
+      }
+    });
+
+    const crownImg = document.getElementById('navBrandIcon');
+    if(crownImg && crownImg.src.includes('korona.png')) {
+      crownImg.onerror = function() { this.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 2L15 8.5L22 9.5L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.5L9 8.5L12 2Z'/%3E%3C/svg%3E"; };
+    }
+
+    const ciosImg = document.getElementById('mainCiosImg');
+    if(ciosImg) ciosImg.onerror = function() { this.src = "https://placehold.co/480x280/3a5a5e/FFE2B0?text=cios.png"; this.style.objectFit = "contain"; };
+  })();
+</script>
+</body>
+</html>
